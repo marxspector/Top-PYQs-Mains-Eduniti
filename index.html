@@ -1,0 +1,622 @@
+<title>JEE Main Physics Practice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: exam-desk look. Home = mock-test card + chapter grid; test = question pane with a palette sidebar, like the NTA CBT screen. */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --ink:#151a22; --muted:#5a6473; --line:#dde1e8; --soft:#eceff4;
+  --accent:#2447c8; --accent-ink:#ffffff; --accent-soft:#e4e9fb;
+  --good:#1b8a4b; --good-soft:#dff3e7; --bad:#c93a32; --bad-soft:#fbe4e2; --rev:#7440b8; --rev-soft:#eee5f9; --warn:#a96a00; --warn-soft:#fff1d6;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1117; --surface:#161b24; --ink:#e7eaf0; --muted:#9aa4b5; --line:#2a313d; --soft:#1e2430;
+  --accent:#86a2ff; --accent-ink:#0e1117; --accent-soft:#1d2744;
+  --good:#4cc383; --good-soft:#143023; --bad:#ff7b72; --bad-soft:#3a1c1b; --rev:#b992f0; --rev-soft:#2a2040; --warn:#f0b34a; --warn-soft:#3a2d10; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1117; --surface:#161b24; --ink:#e7eaf0; --muted:#9aa4b5; --line:#2a313d; --soft:#1e2430;
+  --accent:#86a2ff; --accent-ink:#0e1117; --accent-soft:#1d2744;
+  --good:#4cc383; --good-soft:#143023; --bad:#ff7b72; --bad-soft:#3a1c1b; --rev:#b992f0; --rev-soft:#2a2040; --warn:#f0b34a; --warn-soft:#3a2d10; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--font-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(26px,4.4vw,38px);line-height:1.1;font-weight:700}
+h2{font-size:20px;font-weight:600}
+h3{font-size:16px;font-weight:600}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 14px;font-weight:500;min-height:40px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.rev{background:var(--rev-soft);border-color:var(--rev);color:var(--rev)}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* home */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top p{max-width:60ch;margin-top:8px}
+.theme{padding:6px 12px;font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.mock{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.mock{grid-template-columns:minmax(0,1fr)}}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.rules div{background:var(--soft);border-radius:8px;padding:10px 12px}
+.rules b{display:block;font-family:var(--font-mono);font-size:20px;font-weight:600}
+.rules span{font-size:12px;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:14px}
+.opts label.chk{display:flex;gap:8px;align-items:center;font-size:14px}
+details.chsel{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+details.chsel summary{cursor:pointer;font-weight:500}
+details.chsel .row{margin-top:10px}
+section{margin-top:30px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ch{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.ch:hover{border-color:var(--accent)}
+.ch .name{font-weight:600;line-height:1.3}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--good)}.bar .r{background:var(--bad)}
+.ch .meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.hist{display:flex;flex-direction:column;gap:6px}
+.hist div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px}
+.resume{background:var(--warn-soft);border:1px solid var(--warn);border-radius:10px;padding:12px 16px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.block{margin-top:22px}.block:first-of-type{margin-top:0}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:8px;font-size:14px}
+.block>.bar{height:8px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25;font-size:.95em}.fr>i{font-style:normal;padding:0 3px}.fr>i:first-child{border-bottom:1px solid currentColor}
+.solution{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:14px 16px;line-height:1.7;font-size:15px}
+.solution .tag{margin-bottom:6px}
+.bmnote{margin-bottom:10px}
+.notein{width:100%;border:1.5px solid var(--warn);background:var(--warn-soft);color:var(--ink);border-radius:8px;padding:8px 10px;font:14px/1.5 var(--font-body);resize:vertical}
+footer{margin-top:36px;font-size:13px;color:var(--muted)}
+
+/* question image */
+.paper{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;justify-content:flex-start;overflow-x:auto}
+.paper img{display:block;max-width:100%;height:auto;min-width:0}
+.paper .ph{color:#667;font-size:14px;padding:30px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.badge{font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px;background:var(--soft);color:var(--muted)}
+.badge.good{background:var(--good-soft);color:var(--good)}.badge.bad{background:var(--bad-soft);color:var(--bad)}.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.answer{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.optrow{display:flex;gap:10px;flex-wrap:wrap}
+.opt{width:56px;height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font:600 18px var(--font-mono)}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.numin{width:200px;max-width:100%;height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font:600 18px var(--font-mono)}
+.hint{font-size:13px;color:var(--muted)}
+.verdict{border-radius:10px;padding:12px 14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.verdict.good{background:var(--good-soft);border-color:var(--good)}
+.verdict.bad{background:var(--bad-soft);border-color:var(--bad)}
+.verdict b{font-family:var(--font-head)}
+
+/* practice */
+.back{margin-bottom:14px}
+.prac{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+@media(max-width:860px){.prac{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.cell{height:38px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);font:600 14px var(--font-mono);padding:0}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px}
+.cell.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.cell.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.side{display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media(max-width:860px){.side{position:static}}
+.navrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+
+/* test */
+.tbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.timer{font:600 26px var(--font-mono);letter-spacing:.02em}
+.timer.low{color:var(--bad)}
+.test{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}
+@media(max-width:860px){.test{grid-template-columns:minmax(0,1fr)}}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pb{height:42px;border-radius:8px;border:1.5px solid var(--line);background:var(--soft);font:600 14px var(--font-mono);padding:0;position:relative}
+.pb.na{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.pb.ans{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.pb.rv{background:var(--rev-soft);border-color:var(--rev);color:var(--rev);border-radius:50%}
+.pb.rva{background:var(--rev-soft);border-color:var(--rev);color:var(--rev);border-radius:50%}
+.pb.rva::after{content:"";position:absolute;right:1px;bottom:1px;width:9px;height:9px;border-radius:50%;background:var(--good)}
+.pb.cur{outline:2px solid var(--accent);outline-offset:2px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line);background:var(--soft);display:inline-block}
+.legend i.na{background:var(--bad-soft);border-color:var(--bad)}.legend i.ans{background:var(--good-soft);border-color:var(--good)}.legend i.rv{background:var(--rev-soft);border-color:var(--rev);border-radius:50%}
+.secname{font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(10,12,18,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:14px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sum div{background:var(--soft);border-radius:8px;padding:8px 12px}
+.sum b{font-family:var(--font-mono);font-size:20px}
+
+/* result */
+.score{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.score .big{font:700 clamp(44px,9vw,72px)/1 var(--font-mono)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
+.stats div{background:var(--soft);border-radius:8px;padding:10px 12px}
+.stats b{display:block;font:600 22px var(--font-mono)}
+.stats span{font-size:12.5px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rcard .hd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.rlist{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+.sw{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--good);color:var(--good);background:var(--good-soft);border-radius:999px;padding:4px 12px;font:600 15px var(--font-mono);transition:color .4s,background .4s,border-color .4s}
+.sw::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.sw.mid{border-color:var(--warn);color:var(--warn);background:var(--warn-soft)}
+.sw.late{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+.sw.stop::before{border-radius:2px}
+#wash{position:fixed;inset:0;pointer-events:none;z-index:6;background:#e11d1d;opacity:0;transition:opacity .4s linear}
+.pop{position:fixed;left:50%;top:40%;z-index:60;font:700 clamp(64px,16vw,120px)/1 var(--font-mono);pointer-events:none;transform:translate(-50%,0);animation:floatup 1.2s ease-out forwards;text-shadow:0 2px 14px rgba(0,0,0,.2)}
+.pop.good{color:var(--good)}.pop.bad{color:var(--bad)}.pop.zero{color:var(--muted)}
+@keyframes floatup{0%{opacity:0;transform:translate(-50%,24px) scale(.6)}18%{opacity:1;transform:translate(-50%,0) scale(1.12)}100%{opacity:0;transform:translate(-50%,-120px) scale(1)}}
+.btn.bm[aria-pressed="true"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.btn.bm{padding:4px 12px;min-height:32px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.pop{animation:none;opacity:1;transform:translate(-50%,0)}}
+.modes{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 16px}
+.modes button{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;padding:9px 18px;cursor:pointer}
+.modes button.on{background:var(--accent);color:var(--accent-ink)}
+.yframe{width:100%;height:calc(100vh - 90px);min-height:520px;border:0;border-radius:12px;display:block}
+</style>
+
+<div class="wrap" id="app"><div class="loading">Loading questions…</div></div>
+<div id="wash"></div>
+
+<script>
+(function(){
+'use strict';
+var PREFIX='jeephy:';
+var mem={};
+function sget(k,def){try{var v=localStorage.getItem(PREFIX+k);if(v!==null)return JSON.parse(v);}catch(e){}return (k in mem)?mem[k]:def;}
+function sset(k,v){mem[k]=v;try{localStorage.setItem(PREFIX+k,JSON.stringify(v));}catch(e){}}
+function sdel(k){delete mem[k];try{localStorage.removeItem(PREFIX+k);}catch(e){}}
+
+var app=document.getElementById('app');
+var IDX=null, QS=[], BYID={}, CHNAME={}, IMGS={}, SHARDS={};
+var prog=sget('progress',{});          // id -> 1 correct, 0 wrong
+var history_=sget('tests',[]);
+var cfg=sget('cfg',{years:[2021,2022,2023,2024,2025],chapters:null,fresh:true});
+var T=null;   // active test
+var P=null;   // practice state
+var YEARS=[2019,2020,2021,2022,2023,2024,2025,2026,1];
+if(!cfg.v3){cfg.years=YEARS.slice();cfg.v3=1;sset('cfg',cfg);}
+function ylab(y){return y===1?'Theoretical':String(y);}
+function ylab2(q){return q.y===1?'Theoretical question':'JEE Main '+q.y;}
+var bm=sget('bm',{});
+var qKey=null,qStart=0,swFrozen=null,swTimer=null;
+var SW_GREEN=90,SW_ORANGE=144,WASH_SPAN=120,WASH_MAX=.28;
+function bmBtn(id){return '<button class="btn bm" data-act="bm" data-v="'+id+'" aria-pressed="'+!!bm[id]+'">'+(bm[id]?'★ Bookmarked':'☆ Bookmark')+'</button>';}
+var SOLS={},SOLP={};
+var FUNIT=/^(k?m|cm|J|N|W|C|V|kg|g|rad|mol|K|and|or|Hz|s|A|T|H)\/(s|s²|kg|m|m²|m³|C|A|K|mol|or|s³|T|J)$/;
+function fracs(t){
+  var G='\\([^()]*\\)|\\[[^\\[\\]]*\\]',A='[A-Za-zͰ-Ͽ_·×.0-9²³¹⁰-₟′]+',P='(?:'+G+'|'+A+')',
+  re=new RegExp('('+P+')\\/('+P+')','g');
+  for(var i=0;i<6;i++){
+    var u=t.replace(re,function(m,n,d){
+      if(FUNIT.test(m))return m;
+      function st(x){return /^(\(.*\)|\[.*\])$/.test(x)?x.slice(1,-1):x}
+      return '<span class="fr"><i>'+st(n)+'</i><i>'+st(d)+'</i></span>';
+    });
+    if(u===t)break;t=u;
+  }
+  return t;
+}
+
+function loadSol(ch){if(!SOLP[ch])SOLP[ch]=fetch('sol/'+ch+'.json').then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}).then(function(o){for(var k in o)SOLS[k]=o[k];});return SOLP[ch];}
+function noteOf(id){var v=bm[id];return (v&&typeof v==='object'&&v.t)?v.t:'';}
+function noteBox(id){return '<div class="bmnote" data-id="'+id+'"'+(bm[id]?'':' hidden')+'><label class="hint" for="n-'+id+'">Your note on this question</label><textarea id="n-'+id+'" class="notein" rows="2" data-note="'+id+'" placeholder="Why bookmark it? What did you learn or want to revisit?">'+esc(noteOf(id))+'</textarea></div>';}
+function toggleBm(id){if(bm[id])delete bm[id];else bm[id]={t:''};sset('bm',bm);var on=!!bm[id];document.querySelectorAll('[data-act="bm"]').forEach(function(b){if(b.getAttribute('data-v')===id){b.setAttribute('aria-pressed',on);b.textContent=on?'★ Bookmarked':'☆ Bookmark';}});document.querySelectorAll('.bmnote').forEach(function(n){if(n.getAttribute('data-id')===id){n.hidden=!on;var t=n.querySelector('textarea');if(t)t.value=noteOf(id);if(on&&t)t.focus();}});}
+document.addEventListener('input',function(e){var id=e.target.getAttribute&&e.target.getAttribute('data-note');if(!id)return;if(!bm[id]||typeof bm[id]!=='object')bm[id]={t:''};bm[id].t=e.target.value;sset('bm',bm);});
+function bmSection(){var n=QS.filter(function(q){return bm[q.id];}).length;if(!n)return '';return '<section><div class="sechead"><h2>Bookmarks</h2></div><button class="ch" data-act="practice" data-v="bookmarks" style="width:100%;max-width:340px"><span class="name">★ Bookmarked questions</span><span class="meta"><span>'+n+' saved</span><span>Open</span></span></button></section>';}
+function bmStats(){var c=0,w=0;P.all.forEach(function(q){if(prog[q.id]===1)c++;else if(prog[q.id]===0)w++;});return {total:P.all.length,c:c,w:w};}
+function swHtml(){return '<span class="sw" id="sw" role="timer" aria-label="Time on this question">00:00</span>';}
+function swNewQuestion(key){if(qKey!==key){qKey=key;qStart=Date.now();swFrozen=null;}}
+function swFreeze(){if(swFrozen===null)swFrozen=(Date.now()-qStart)/1000;}
+function swTick(){var el=document.getElementById('sw'),wash=document.getElementById('wash');var t=swFrozen!==null?swFrozen:(Date.now()-qStart)/1000;if(el){el.textContent=fmt(t);el.classList.toggle('mid',t>=SW_GREEN&&t<SW_ORANGE);el.classList.toggle('late',t>=SW_ORANGE);el.classList.toggle('stop',swFrozen!==null);}if(wash){wash.style.opacity=(swFrozen!==null||t<SW_ORANGE)?0:Math.min(WASH_MAX,(t-SW_ORANGE)/WASH_SPAN*WASH_MAX);}}
+function swStart(){if(swTimer)clearInterval(swTimer);swTick();swTimer=setInterval(swTick,250);}
+function swStop(){if(swTimer){clearInterval(swTimer);swTimer=null;}qKey=null;swFrozen=null;var w=document.getElementById('wash');if(w)w.style.opacity=0;}
+function pop(text,cls){var d=document.createElement('div');d.className='pop '+cls;d.textContent=text;document.body.appendChild(d);setTimeout(function(){d.remove();},1300);}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function pad(n){return (n<10?'0':'')+n;}
+function fmt(sec){sec=Math.max(0,Math.round(sec));var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+':'+pad(m):pad(m))+':'+pad(s);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ---------- data ---------- */
+function loadShard(key){
+  if(SHARDS[key]) return SHARDS[key];
+  SHARDS[key]=fetch('data/'+key+'.json').then(function(r){if(!r.ok)throw new Error(key);return r.json();}).then(function(o){for(var k in o)IMGS[k]=o[k];}).catch(function(e){delete SHARDS[key];throw e;});
+  return SHARDS[key];
+}
+function ensureImages(ids){
+  var keys={};ids.forEach(function(id){var q=BYID[id];keys[q.ch+'-'+q.y]=1;});
+  return Promise.all(Object.keys(keys).map(loadShard));
+}
+function img(id){return IMGS[id]?'<img alt="Question image" src="'+IMGS[id]+'">':'<div class="ph">Loading question…</div>';}
+
+/* ---------- marking ---------- */
+function isCorrect(q,val){
+  if(val===''||val==null)return false;
+  if(q.t==='mcq')return String(val)===q.a;
+  var x=parseFloat(String(val).replace(/,/g,'').trim());
+  if(isNaN(x))return false;
+  return Math.abs(x-parseFloat(q.a))<0.005;
+}
+function marks(q,val){
+  if(val===''||val==null)return 0;
+  if(isCorrect(q,val))return 4;
+  return q.t==='mcq'?-1:0;
+}
+function ansText(q){return q.a;}
+
+/* ---------- home ---------- */
+function chapterStats(slug){
+  var qs=QS.filter(function(q){return q.ch===slug;}),c=0,w=0;
+  qs.forEach(function(q){if(prog[q.id]===1)c++;else if(prog[q.id]===0)w++;});
+  return {total:qs.length,c:c,w:w};
+}
+function activeTest(){var a=sget('active',null);if(a&&a.endAt>Date.now()&&!a.done)return a;if(a)sdel('active');return null;}
+
+var BLOCKS=[['Block 1',['kine','lom','grav','es','cap']],['Block 2',['units','ktg','ce','mov','modern']],['Block 3',['rot','wpe','solids','emi','ac','ray','semi','comm']],['Block 4',['com','em','thermal','shm','wave','wopt','fluid']]];
+var CHORD=[].concat.apply([],BLOCKS.map(function(b){return b[1];}));
+function chOrd(c){var i=CHORD.indexOf(c);return i<0?99:i;}
+function bmChips(){var cnt={};P.all.forEach(function(q){cnt[q.ch]=(cnt[q.ch]||0)+1;});var h='<div class="tag" style="margin:12px 0 8px">Chapter</div><div class="row"><button class="chip" data-act="pch" data-v="" aria-pressed="'+(!P.ch)+'">All chapters</button>';Object.keys(cnt).sort(function(a,b){return chOrd(a)-chOrd(b);}).forEach(function(k){h+='<button class="chip" data-act="pch" data-v="'+k+'" aria-pressed="'+(P.ch===k)+'">'+esc(CHNAME[k])+' ('+cnt[k]+')</button>';});return h+'</div>';}
+function blocksHtml(cards){
+  var used={};
+  var out=BLOCKS.map(function(b){
+    var tot=0,c=0,w=0,items='',n=0;
+    b[1].forEach(function(slug){
+      var i=IDX.chapters.findIndex(function(x){return x.slug===slug;});
+      if(i<0)return;used[slug]=1;n++;var st=chapterStats(slug);tot+=st.total;c+=st.c;w+=st.w;items+=cards[i];
+    });
+    if(!n)return '';
+    var att=c+w;
+    return '<div class="block"><div class="bhead"><h3>'+b[0]+' <span class="muted" style="font-weight:400">· '+n+' chapters · '+tot+' questions</span></h3><span class="muted">'+att+' attempted · <b style="color:var(--good)">'+c+' correct</b> · <b style="color:var(--bad)">'+w+' incorrect</b>'+(att?' · '+Math.round(c/att*100)+'% accuracy':'')+'</span></div><div class="bar" title="'+Math.round((att)/tot*100)+'% attempted"><i class="g" style="width:'+(c/tot*100)+'%"></i><i class="r" style="width:'+(w/tot*100)+'%"></i></div><div class="chgrid" style="margin-top:12px">'+items+'</div></div>';
+  }).join('');
+  var rest='';IDX.chapters.forEach(function(ch,i){if(!used[ch.slug])rest+=cards[i];});
+  return out+(rest?'<div class="block"><div class="bhead"><h3>Other</h3></div><div class="chgrid">'+rest+'</div></div>':'');
+}
+function renderHome(){
+  stopTimer();swStop();T=null;P=null;
+  document.title='JEE Main Physics Practice';
+  var act=activeTest();
+  var selAll=!cfg.chapters;
+  var selCh=cfg.chapters||IDX.chapters.map(function(c){return c.slug;});
+  var chHtml=IDX.chapters.map(function(c){
+    var on=selCh.indexOf(c.slug)>-1;
+    return '<button class="chip" data-act="togch" data-v="'+c.slug+'" aria-pressed="'+on+'">'+esc(c.name)+'</button>';
+  }).join('');
+  var yrHtml=YEARS.map(function(y){return '<button class="chip" data-act="togyr" data-v="'+y+'" aria-pressed="'+(cfg.years.indexOf(y)>-1)+'">'+ylab(y)+'</button>';}).join('');
+  var pool=poolFor(cfg);
+  var cards=IDX.chapters.map(function(c){
+    var s=chapterStats(c.slug),att=s.c+s.w;
+    return '<button class="ch" data-act="practice" data-v="'+c.slug+'"><span class="name">'+esc(c.name)+'</span>'+
+      '<span class="bar" title="'+s.c+' correct, '+s.w+' wrong"><i class="g" style="width:'+(s.c/s.total*100)+'%"></i><i class="r" style="width:'+(s.w/s.total*100)+'%"></i></span>'+
+      '<span class="meta"><span>'+s.total+' questions</span><span>'+att+' attempted · '+(s.total-att)+' left</span></span><span class="meta"><span>'+(att?Math.round(s.c/att*100)+'% accuracy':'not started')+'</span></span><span class="meta"><span style="color:var(--good)">'+s.c+' correct</span><span style="color:var(--bad)">'+s.w+' incorrect</span></span></button>';
+  });
+  var chs=blocksHtml(cards);
+  var hist=history_.slice(0,5).map(function(t){
+    return '<div><span>'+new Date(t.ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' · '+esc(t.label)+'</span><span class="mono"><b>'+t.score+'</b> / '+t.max+' · '+t.c+' right · '+t.w+' wrong · '+fmt(t.used)+'</span></div>';
+  }).join('');
+  var solved=QS.filter(function(q){return prog[q.id]===1;}).length;
+  app.innerHTML=
+   '<div class="modes"><button class="on" data-act="mode" data-v="ch">Chapterwise</button><button data-act="mode" data-v="yr">Yearwise</button></div>'+
+   '<div class="top"><div><div class="tag">Previous-year questions · 2019–2026</div><h1>JEE Main Physics Practice</h1>'+
+   '<p class="muted">'+QS.length+' questions from JEE Main 2019 to 2026, split by chapter, including 141 theoretical (fact-based) questions from 2020–2023. Practice one chapter at a time, or sit a timed mock paper with the real section pattern.</p></div>'+
+   '<button class="btn theme" data-act="theme">Switch theme</button></div>'+
+   (act?'<div class="resume"><span><b>Test in progress.</b> '+fmt((act.endAt-Date.now())/1000)+' left.</span><span class="row"><button class="btn primary" data-act="resume">Resume test</button><button class="btn" data-act="discard">Discard</button></span></div>':'')+
+   '<div class="panel mock"><div><h2>Mock test</h2>'+
+   '<p class="muted" style="margin-top:6px">One physics section, the way NTA sets it: 20 multiple-choice questions, then 5 numerical-answer questions.</p>'+
+   '<div class="rules"><div><b>25</b><span>questions</span></div><div><b>60:00</b><span>minutes</span></div><div><b>100</b><span>maximum marks</span></div></div>'+
+   '<p class="hint" style="margin-top:8px">MCQ: +4 correct, −1 wrong. Numerical: +4 correct, no negative marking.</p></div>'+
+   '<div class="opts"><div><div class="tag" style="margin-bottom:8px">Years</div><div class="row">'+yrHtml+'</div></div>'+
+   '<details class="chsel"'+(selAll?'':' open')+'><summary>Chapters: '+(selAll?'all '+IDX.chapters.length:selCh.length+' selected')+'</summary><div class="row"><button class="chip" data-act="allch">Select all</button><button class="chip" data-act="noch">Clear</button></div><div class="row" style="margin-top:8px">'+chHtml+'</div></details>'+
+   '<label class="chk"><input type="checkbox" id="fresh"'+(cfg.fresh?' checked':'')+'> Prefer questions I have not solved yet</label>'+
+   '<div class="row"><button class="btn primary" data-act="start"'+(pool.length?'':' disabled')+'>Start 60-minute test</button><span class="hint">'+pool.length+' questions match</span></div></div></div>'+
+   '<section><div class="sechead"><h2>Practice by chapter</h2><span class="muted">'+solved+' of '+QS.length+' solved correctly</span></div>'+chs+'</section>'+bmSection()+
+   (hist?'<section><div class="sechead"><h2>Recent tests</h2></div><div class="hist">'+hist+'</div></section>':'')+
+   '<footer>Questions are from Eduniti’s “Top 200 Questions of JEE Main” PDFs for 2019–2026, with answers from the official keys in those files. Progress is saved in this browser.</footer>';
+}
+function poolFor(c){
+  var chs=c.chapters;
+  return QS.filter(function(q){return c.years.indexOf(q.y)>-1&&(!chs||chs.indexOf(q.ch)>-1);});
+}
+
+/* ---------- mock test ---------- */
+function startTest(){
+  var pool=poolFor(cfg);
+  if(!pool.length)return;
+  function rank(a){return shuffle(a).sort(function(x,y){return (cfg.fresh?(prog[x.id]===1?1:0)-(prog[y.id]===1?1:0):0);});}
+  var m=rank(pool.filter(function(q){return q.t==='mcq';})),n=rank(pool.filter(function(q){return q.t==='num';}));
+  var nm=Math.min(20,m.length),nn=Math.min(5,n.length);
+  if(nm<20&&n.length>nn)nn=Math.min(25-nm,n.length);
+  if(nn<5&&m.length>nm)nm=Math.min(25-nn,m.length);
+  var ids=m.slice(0,nm).concat(n.slice(0,nn)).map(function(q){return q.id;});
+  var dur=ids.length===25?3600:Math.ceil(ids.length*144);
+  var chs=cfg.chapters?cfg.chapters.length+' chapters':'all chapters';
+  app.innerHTML='<div class="loading">Loading '+ids.length+' questions…</div>';
+  ensureImages(ids).then(function(){
+    T={ids:ids,ans:{},vis:{},rev:{},cur:0,endAt:Date.now()+dur*1000,startAt:Date.now(),dur:dur,label:chs+', '+cfg.years.length+' year'+(cfg.years.length>1?'s':''),nm:nm};
+    saveActive();location.hash='test';renderTest();
+  }).catch(function(){app.innerHTML='<div class="loading">Could not load the questions. Check your connection and <button class="btn" data-act="home">go back</button>.</div>';});
+}
+function saveActive(){if(T)sset('active',T);}
+var tick=null;
+function stopTimer(){if(tick){clearInterval(tick);tick=null;}}
+function startTimer(){
+  stopTimer();
+  tick=setInterval(function(){
+    if(!T)return;
+    var left=(T.endAt-Date.now())/1000;
+    var el=document.getElementById('timer');
+    if(el){el.textContent=fmt(left);el.classList.toggle('low',left<300);}
+    if(left<=0){stopTimer();submitTest(true);}
+  },500);
+}
+function status(i){
+  var id=T.ids[i],a=T.ans[id],has=a!==undefined&&a!=='',r=T.rev[id];
+  if(r)return has?'rva':'rv';
+  if(has)return 'ans';
+  return T.vis[id]?'na':'';
+}
+function renderTest(){
+  if(!T){renderHome();return;}
+  var i=T.cur,id=T.ids[i],q=BYID[id];
+  T.vis[id]=1;swNewQuestion('t'+i);
+  document.title='Test · Q'+(i+1)+' of '+T.ids.length;
+  var sec=q.t==='mcq'?'Section A · Multiple choice':'Section B · Numerical answer';
+  var val=T.ans[id]===undefined?'':T.ans[id];
+  var ctl;
+  if(q.t==='mcq'){
+    ctl='<div class="optrow" role="group" aria-label="Options">'+[1,2,3,4].map(function(o){return '<button class="opt" data-act="pick" data-v="'+o+'" aria-pressed="'+(String(val)===String(o))+'" aria-label="Option '+o+'">'+o+'</button>';}).join('')+'</div><div class="hint">Press 1–4 on the keyboard to choose. The options are shown in the question image.</div>';
+  }else{
+    ctl='<label class="hint" for="numin">Type your answer as a number. If the question shows options, type the option number.</label><input id="numin" class="numin" inputmode="decimal" autocomplete="off" value="'+esc(val)+'">';
+  }
+  var pal=T.ids.map(function(x,k){var s=status(k);return '<button class="pb '+s+(k===i?' cur':'')+'" data-act="goto" data-v="'+k+'" aria-label="Question '+(k+1)+'">'+(k+1)+'</button>';}).join('');
+  app.innerHTML=
+   '<div class="tbar"><div><div class="tag">'+esc(sec)+'</div><div class="secname">Question '+(i+1)+' of '+T.ids.length+' <span class="muted" style="font-weight:400">· '+(q.t==='mcq'?'+4 / −1':'+4 / 0')+'</span></div></div>'+
+   '<div class="row">'+swHtml()+'<span class="timer" id="timer">'+fmt((T.endAt-Date.now())/1000)+'</span><button class="btn" data-act="submit">Submit test</button></div></div>'+
+   '<div class="test"><div class="panel"><div class="qmeta">'+bmBtn(id)+'</div>'+noteBox(id)+'<div class="paper">'+img(id)+'</div><div class="answer">'+ctl+'</div>'+
+   '<div class="navrow" style="margin-top:16px"><button class="btn primary" data-act="savenext">Save &amp; next</button><button class="btn rev" data-act="revnext">Mark for review &amp; next</button><button class="btn" data-act="clear">Clear response</button><span style="flex:1"></span><button class="btn ghost" data-act="prev"'+(i===0?' disabled':'')+'>Previous</button></div></div>'+
+   '<div class="side"><div class="panel"><div class="tag" style="margin-bottom:10px">Question palette</div><div class="pal">'+pal+'</div></div>'+
+   '<div class="panel legend"><span><i class="ans"></i>Answered</span><span><i class="na"></i>Not answered</span><span><i></i>Not visited</span><span><i class="rv"></i>Marked for review</span></div></div></div>';
+  startTimer();swStart();
+  var inp=document.getElementById('numin');
+  if(inp)inp.addEventListener('input',function(){T.ans[id]=inp.value.trim();saveActive();});
+}
+function go(k){if(!T)return;k=Math.max(0,Math.min(T.ids.length-1,k));T.cur=k;saveActive();renderTest();window.scrollTo(0,0);}
+function commitNumeric(){var inp=document.getElementById('numin');if(inp&&T){T.ans[T.ids[T.cur]]=inp.value.trim();}}
+function confirmSubmit(){
+  commitNumeric();
+  var a=0,na=0,rv=0,nv=0;
+  T.ids.forEach(function(id){var h=T.ans[id]!==undefined&&T.ans[id]!=='';if(h)a++;else if(T.vis[id])na++;else nv++;if(T.rev[id])rv++;});
+  var m=document.createElement('div');m.className='modal';m.id='modal';
+  m.innerHTML='<div class="box" role="dialog" aria-label="Submit test"><h2>Submit the test?</h2><div class="sum"><div><b>'+a+'</b><br><span class="muted">answered</span></div><div><b>'+na+'</b><br><span class="muted">not answered</span></div><div><b>'+rv+'</b><br><span class="muted">marked for review</span></div><div><b>'+nv+'</b><br><span class="muted">not visited</span></div></div><p class="muted">Time left: '+fmt((T.endAt-Date.now())/1000)+'. You cannot change answers after submitting.</p><div class="row"><button class="btn primary" data-act="finalsubmit">Submit</button><button class="btn" data-act="closemodal">Keep working</button></div></div>';
+  document.body.appendChild(m);
+}
+function closeModal(){var m=document.getElementById('modal');if(m)m.remove();}
+function submitTest(auto){
+  if(!T)return;
+  commitNumeric();closeModal();stopTimer();
+  var used=Math.min(T.dur,(Date.now()-T.startAt)/1000);
+  var res=T.ids.map(function(id){var q=BYID[id],v=T.ans[id];var has=v!==undefined&&v!=='';return {id:id,q:q,v:has?v:'',st:!has?'un':(isCorrect(q,v)?'ok':'bad'),m:marks(q,v)};});
+  var score=0,c=0,w=0,u=0;
+  res.forEach(function(r){score+=r.m;if(r.st==='ok')c++;else if(r.st==='bad')w++;else u++;
+    if(r.st==='ok')prog[r.id]=1;else if(r.st==='bad')prog[r.id]=0;});
+  sset('progress',prog);
+  var rec={ts:Date.now(),label:T.label,score:score,max:T.ids.length*4,c:c,w:w,used:used};
+  history_.unshift(rec);history_=history_.slice(0,20);sset('tests',history_);
+  sdel('active');
+  var R={res:res,score:score,c:c,w:w,u:u,used:used,auto:!!auto,label:T.label,max:T.ids.length*4};
+  T=null;location.hash='result';renderResult(R,'all');
+}
+function renderResult(R,filter){
+  document.title='Test result';swStop();
+  var acc=(R.c+R.w)?Math.round(R.c/(R.c+R.w)*100):0;
+  var byCh={};
+  R.res.forEach(function(r){var k=r.q.ch;(byCh[k]=byCh[k]||{n:0,c:0,w:0,u:0,m:0});var b=byCh[k];b.n++;b.m+=r.m;if(r.st==='ok')b.c++;else if(r.st==='bad')b.w++;else b.u++;});
+  var rows=Object.keys(byCh).sort(function(a,b){return byCh[a].m-byCh[b].m;}).map(function(k){var b=byCh[k];return '<tr><td>'+esc(CHNAME[k])+'</td><td class="n">'+b.n+'</td><td class="n">'+b.c+'</td><td class="n">'+b.w+'</td><td class="n">'+b.u+'</td><td class="n"><b>'+b.m+'</b></td></tr>';}).join('');
+  var shown=R.res.filter(function(r){return filter==='all'||r.st===filter;});
+  var cards=shown.map(function(r){
+    var q=r.q,n=R.res.indexOf(r)+1;
+    var badge=r.st==='ok'?'<span class="badge good">Correct +4</span>':r.st==='bad'?'<span class="badge bad">Wrong '+(r.m<0?r.m:'0')+'</span>':'<span class="badge">Not attempted</span>';
+    return '<div class="rcard"><div class="hd"><span><b>Q'+n+'</b> <span class="muted">· '+esc(CHNAME[q.ch])+' · '+ylab2(q)+' · '+(q.t==='mcq'?'MCQ':'Numerical')+'</span></span><span class="row">'+badge+bmBtn(r.id)+'</span></div>'+
+      noteBox(r.id)+'<div class="paper">'+img(r.id)+'</div>'+
+      '<div class="row"><span>Your answer: <b class="mono">'+(r.v===''?'—':esc(r.v))+'</b></span><span>Correct answer: <b class="mono">'+esc(ansText(q))+'</b></span></div>'+
+      (q.note?'<div class="hint">Note: '+esc(q.note)+'</div>':'')+'</div>';
+  }).join('');
+  var flt=[['all','All'],['bad','Wrong'],['un','Not attempted'],['ok','Correct']].map(function(f){return '<button class="chip" data-act="rfilter" data-v="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+'</button>';}).join('');
+  app.innerHTML=
+   '<div class="top"><div><div class="tag">'+esc(R.label)+(R.auto?' · time ran out':'')+'</div><h1>Test result</h1></div><button class="btn primary" data-act="home">Back to home</button></div>'+
+   '<div class="panel"><div class="score"><div class="big">'+R.score+'<span class="muted" style="font-size:.4em"> / '+R.max+'</span></div></div>'+
+   '<div class="stats"><div><b>'+R.c+'</b><span>correct</span></div><div><b>'+R.w+'</b><span>wrong</span></div><div><b>'+R.u+'</b><span>not attempted</span></div><div><b>'+acc+'%</b><span>accuracy on attempted</span></div><div><b>'+fmt(R.used)+'</b><span>time used</span></div></div></div>'+
+   '<section><div class="sechead"><h2>By chapter</h2><span class="muted">Weakest chapters first</span></div><div class="panel tablewrap"><table><thead><tr><th>Chapter</th><th class="n">Qs</th><th class="n">Right</th><th class="n">Wrong</th><th class="n">Skipped</th><th class="n">Marks</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'+
+   '<section><div class="sechead"><h2>Review</h2><div class="row">'+flt+'</div></div><div class="rlist">'+(cards||'<p class="muted">Nothing here.</p>')+'</div></section>';
+  window.scrollTo(0,0);
+  window._R=R;
+}
+
+/* ---------- chapter practice ---------- */
+function openPractice(slug){
+  stopTimer();swStop();T=null;
+  var qs=QS.filter(function(q){return slug==='bookmarks'?!!bm[q.id]:q.ch===slug;}).sort(function(a,b){return slug==='bookmarks'?(chOrd(a.ch)-chOrd(b.ch)||b.y-a.y||a.n-b.n):b.y-a.y||a.n-b.n;});
+  if(!qs.length){renderHome();return;}
+  P={slug:slug,ch:'',shown:false,all:qs,year:0,type:'',stat:'',i:0,val:'',checked:false};
+  app.innerHTML='<div class="loading">Loading '+esc(CHNAME[slug])+'…</div>';
+  var years={};qs.forEach(function(q){years[q.y]=1;});
+  Promise.all([ensureImages(qs.map(function(q){return q.id;}))].concat(Object.keys(qs.reduce(function(m,q){m[q.ch]=1;return m;},{})).map(loadSol))).then(function(){renderPractice();}).catch(function(){app.innerHTML='<div class="loading">Could not load this chapter. <button class="btn" data-act="home">Back</button></div>';});
+}
+function pList(){
+  return P.all.filter(function(q){
+    if(P.year&&q.y!==P.year)return false;
+    if(P.type&&q.t!==P.type)return false;
+    var s=prog[q.id];
+    if(P.stat==='new'&&s!==undefined)return false;
+    if(P.stat==='wrong'&&s!==0)return false;
+    if(P.stat==='right'&&s!==1)return false;
+    if(P.stat==='bm'&&!bm[q.id])return false;
+    if(P.ch&&q.ch!==P.ch)return false;
+    return true;
+  });
+}
+function renderPractice(keepFocus){
+  var list=pList();
+  if(P.i>=list.length)P.i=Math.max(0,list.length-1);
+  var q=list[P.i];
+  document.title=CHNAME[P.slug]+' · Practice';
+  var s=P.slug==='bookmarks'?bmStats():chapterStats(P.slug);
+  var yrs=[0].concat(YEARS).map(function(y){return '<button class="chip" data-act="pyear" data-v="'+y+'" aria-pressed="'+(P.year===y)+'">'+(y?ylab(y):'All years')+'</button>';}).join('');
+  var typs=[['','Any type'],['mcq','MCQ'],['num','Numerical']].map(function(t){return '<button class="chip" data-act="ptype" data-v="'+t[0]+'" aria-pressed="'+(P.type===t[0])+'">'+t[1]+'</button>';}).join('');
+  var stats=[['','Any status'],['new','Unsolved'],['wrong','Wrong'],['right','Correct'],['bm','Bookmarked']].map(function(t){return '<button class="chip" data-act="pstat" data-v="'+t[0]+'" aria-pressed="'+(P.stat===t[0])+'">'+t[1]+'</button>';}).join('');
+  var grid=list.map(function(x,k){var st=prog[x.id];return '<button class="cell '+(st===1?'right':st===0?'wrong':'')+(k===P.i?' cur':'')+'" data-act="pgo" data-v="'+k+'" aria-label="Question '+(k+1)+'">'+(k+1)+'</button>';}).join('');
+  var main;
+  if(!q){swStop();main='<div class="panel"><p class="muted">No questions match these filters.</p></div>';}
+  else{
+    var ctl;
+    if(q.t==='mcq'){
+      ctl='<div class="optrow" role="group" aria-label="Options">'+[1,2,3,4].map(function(o){
+        var cls='';if(P.checked){if(String(P.val)===String(o)&&String(o)!==q.a)cls=' wrong';else if(String(o)===q.a&&(P.shown||isCorrect(q,P.val)))cls=' right';}
+        return '<button class="opt'+cls+'" data-act="ppick" data-v="'+o+'" aria-pressed="'+(String(P.val)===String(o)&&!P.checked)+'"'+(P.checked?' disabled':'')+'>'+o+'</button>';}).join('')+'</div>';
+    }else{
+      ctl='<label class="hint" for="pnum">Type your answer as a number. If the question shows options, type the option number.</label><input id="pnum" class="numin" inputmode="decimal" autocomplete="off" value="'+esc(P.val)+'"'+(P.checked?' disabled':'')+'>';
+    }
+    var ok=P.checked&&isCorrect(q,P.val);
+    var verdict='';
+    if(P.shown){
+      var so=SOLS[q.id];
+      verdict='<div class="verdict '+(P.val===''?'':(ok?'good':'bad'))+'"><b>'+(P.val===''?'Answer':(ok?'You got it right':'Not quite'))+'</b><span>Correct answer: <b class="mono">'+esc(ansText(q))+'</b>'+(P.val!==''&&!ok?' · you answered <span class="mono">'+esc(P.val)+'</span>':'')+'</span>'+(q.note?'<span class="hint">Note: '+esc(q.note)+'</span>':'')+'</div>'+
+        (so?'<div class="solution"><div class="tag">Solution</div><div>'+fracs(esc(so.sol)).replace(/\n/g,'<br>')+'</div>'+((so.note||(so.check&&so.check!=='match'))?'<div class="hint" style="margin-top:8px">'+((so.check&&so.check!=='match')?'Flagged for review: ':'Note: ')+esc(so.note||'this solution could not be fully verified.')+'</div>':'')+'</div>':'<div class="solution"><div class="hint">A worked solution has not been added for this question yet. Solutions are being added chapter by chapter.</div></div>');
+    }else if(P.checked){
+      verdict='<div class="verdict '+(ok?'good':'bad')+'"><b>'+(ok?'Correct':'Not quite')+'</b><span>'+(ok?'Nice. You can move on, or see the solution.':'That is not the answer. Try again, or show the answer and solution.')+'</span></div>';
+    }
+    var st=prog[q.id];
+    main='<div class="panel"><div class="qmeta">'+swHtml()+bmBtn(q.id)+(P.slug==='bookmarks'?'<span class="badge">'+esc(CHNAME[q.ch])+'</span>':'')+'<span class="badge">Question '+(P.i+1)+' of '+list.length+'</span><span class="badge">'+ylab2(q)+'</span><span class="badge">'+(q.t==='mcq'?'MCQ':'Numerical')+'</span>'+(st===1?'<span class="badge good">Solved</span>':st===0?'<span class="badge bad">Missed before</span>':'')+'</div>'+
+      noteBox(q.id)+'<div class="paper">'+img(q.id)+'</div><div class="answer">'+ctl+verdict+
+      '<div class="navrow"><button class="btn ghost" data-act="pprev"'+(P.i===0?' disabled':'')+'>Previous</button>'+
+      (!P.checked?'<button class="btn primary" data-act="pcheck">Check answer</button><button class="btn" data-act="preveal">Show answer &amp; solution</button>':
+        (P.shown?'<button class="btn primary" data-act="pnext"'+(P.i>=list.length-1?' disabled':'')+'>Next question</button><button class="btn" data-act="pretry">Try again</button>':
+          (ok?'<button class="btn primary" data-act="pnext"'+(P.i>=list.length-1?' disabled':'')+'>Next question</button><button class="btn" data-act="preveal">Show solution</button>':
+            '<button class="btn primary" data-act="pretry">Try again</button><button class="btn" data-act="preveal">Show answer &amp; solution</button>')))+
+      '<button class="btn ghost" data-act="pnext"'+(P.i>=list.length-1?' disabled':'')+'>Skip</button></div></div></div>';
+  }
+  app.innerHTML=
+   '<button class="btn ghost back" data-act="home">← All chapters</button>'+
+   '<div class="top" style="margin-bottom:14px"><div><div class="tag">Chapter practice</div><h1>'+esc(CHNAME[P.slug])+'</h1></div><div class="muted">'+s.c+' correct · '+s.w+' incorrect · '+(s.c+s.w)+' attempted · '+(s.total-s.c-s.w)+' left'+((s.c+s.w)?' · '+Math.round(s.c/(s.c+s.w)*100)+'% accuracy':'')+'</div></div>'+
+   '<div class="prac"><div>'+main+'</div><div class="side"><div class="panel"><div class="tag" style="margin-bottom:8px">Year</div><div class="row">'+yrs+'</div><div class="tag" style="margin:12px 0 8px">Type</div><div class="row">'+typs+'</div><div class="tag" style="margin:12px 0 8px">Status</div><div class="row">'+stats+'</div>'+(P.slug==='bookmarks'?bmChips():'')+'</div>'+
+   '<div class="panel"><div class="tag" style="margin-bottom:8px">Questions</div><div class="grid">'+grid+'</div></div></div></div>';
+  if(q){swNewQuestion('p'+q.id);swStart();}
+  var pn=document.getElementById('pnum');
+  if(pn){pn.addEventListener('input',function(){P.val=pn.value.trim();});pn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();pcheck();}});}
+}
+function pcheck(){
+  var list=pList(),q=list[P.i];if(!q||P.checked)return;
+  if(q.t==='num'){var pn=document.getElementById('pnum');if(pn)P.val=pn.value.trim();}
+  if(P.val==='')return;
+  P.checked=true;swFreeze();
+  var okc=isCorrect(q,P.val);
+  prog[q.id]=okc?1:0;sset('progress',prog);
+  pop(okc?'+4':(q.t==='mcq'?'−1':'0'),okc?'good':(q.t==='mcq'?'bad':'zero'));
+  renderPractice();
+}
+function pgo(k){P.i=k;P.val='';P.checked=false;P.shown=false;renderPractice();}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var a=b.getAttribute('data-act'),v=b.getAttribute('data-v');
+  switch(a){
+    case 'theme':var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',dark?'light':'dark');break;
+    case 'home':location.hash='home';renderHome();break;
+    case 'mode':if(v==='yr'){location.hash='years';}else{location.hash='home';renderHome();}break;
+    case 'togyr':var y=+v,ix=cfg.years.indexOf(y);if(ix>-1){if(cfg.years.length>1)cfg.years.splice(ix,1);}else cfg.years.push(y);sset('cfg',cfg);renderHome();break;
+    case 'togch':var all=IDX.chapters.map(function(c){return c.slug;});var sel=cfg.chapters||all.slice();var j=sel.indexOf(v);if(j>-1){if(sel.length>1)sel.splice(j,1);}else sel.push(v);cfg.chapters=sel.length===all.length?null:sel;sset('cfg',cfg);keepOpen();break;
+    case 'allch':cfg.chapters=null;sset('cfg',cfg);renderHome();break;
+    case 'noch':cfg.chapters=[IDX.chapters[0].slug];sset('cfg',cfg);keepOpen();break;
+    case 'start':startTest();break;
+    case 'resume':T=activeTest();if(T){app.innerHTML='<div class="loading">Loading questions…</div>';ensureImages(T.ids).then(function(){location.hash='test';renderTest();});}break;
+    case 'discard':sdel('active');renderHome();break;
+    case 'practice':location.hash='practice-'+v;break;
+    case 'bm':toggleBm(v);break;
+    case 'pick':if(T){var id=T.ids[T.cur];T.ans[id]=(T.ans[id]===v?'':v);saveActive();renderTest();}break;
+    case 'savenext':commitNumeric();if(T){delete T.rev[T.ids[T.cur]];go(T.cur+1);}break;
+    case 'revnext':commitNumeric();if(T){T.rev[T.ids[T.cur]]=1;go(T.cur+1);}break;
+    case 'clear':if(T){var id2=T.ids[T.cur];T.ans[id2]='';delete T.rev[id2];saveActive();renderTest();}break;
+    case 'prev':commitNumeric();go(T.cur-1);break;
+    case 'goto':commitNumeric();go(+v);break;
+    case 'submit':confirmSubmit();break;
+    case 'finalsubmit':submitTest(false);break;
+    case 'closemodal':closeModal();break;
+    case 'rfilter':renderResult(window._R,v);break;
+    case 'pyear':P.year=+v;P.i=0;P.val='';P.checked=false;renderPractice();break;
+    case 'ptype':P.type=v;P.i=0;P.val='';P.checked=false;renderPractice();break;
+    case 'pstat':P.stat=v;P.i=0;P.val='';P.checked=false;renderPractice();break;
+    case 'pch':P.ch=v;P.i=0;P.val='';P.checked=false;renderPractice();break;
+    case 'pgo':pgo(+v);break;
+    case 'ppick':if(!P.checked){P.val=v;renderPractice();}break;
+    case 'pcheck':pcheck();break;
+    case 'preveal':swFreeze();P.checked=true;P.shown=true;P.val=P.val||'';renderPractice();break;
+    case 'pretry':P.checked=false;P.shown=false;P.val='';qKey=null;renderPractice();break;
+    case 'pnext':pgo(P.i+1);break;
+    case 'pprev':pgo(P.i-1);break;
+  }
+});
+function keepOpen(){renderHome();var d=document.querySelector('details.chsel');if(d)d.open=true;}
+app.addEventListener('change',function(e){if(e.target.id==='fresh'){cfg.fresh=e.target.checked;sset('cfg',cfg);}});
+document.addEventListener('keydown',function(e){
+  if(!T||document.getElementById('modal'))return;
+  var tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea')return;
+  var q=BYID[T.ids[T.cur]];
+  if(q.t==='mcq'&&'1234'.indexOf(e.key)>-1&&e.key.length===1){var id=T.ids[T.cur];T.ans[id]=(T.ans[id]===e.key?'':e.key);saveActive();renderTest();}
+  else if(e.key==='ArrowRight')go(T.cur+1);
+  else if(e.key==='ArrowLeft')go(T.cur-1);
+});
+
+function renderYears(){
+  stopTimer();swStop();T=null;P=null;
+  document.title='JEE Main Physics Practice';
+  app.innerHTML='<div class="modes"><button data-act="mode" data-v="ch">Chapterwise</button><button class="on" data-act="mode" data-v="yr">Yearwise</button></div><iframe class="yframe" id="yframe" title="Year papers" src="years.html"></iframe>';
+  var f=document.getElementById('yframe');
+  f.addEventListener('load',function(){try{var t=document.documentElement.getAttribute('data-theme');if(t)f.contentDocument.documentElement.setAttribute('data-theme',t);}catch(e){}});
+}
+/* ---------- routing ---------- */
+function route(){
+  var h=location.hash.replace('#','');
+  var m=/^practice-([a-z]+)$/.exec(h);
+  if(m&&CHNAME[m[1]]){openPractice(m[1]);return;}
+  if(h==='years'){renderYears();return;}
+  if(h==='test'&&T){return;}
+  if(h==='result'&&window._R){return;}
+  renderHome();
+}
+window.addEventListener('hashchange',route);
+
+fetch('data/index.json').then(function(r){return r.json();}).then(function(d){
+  IDX=d;
+  QS=d.questions.filter(function(q){return !q.ex;});
+  QS.forEach(function(q){BYID[q.id]=q;});
+  var counts={};QS.forEach(function(q){counts[q.ch]=(counts[q.ch]||0)+1;});
+  IDX.chapters.forEach(function(c){c.count=counts[c.slug]||0;});
+  IDX.chapters=IDX.chapters.filter(function(c){return c.count>0;});
+  IDX.chapters.forEach(function(c){CHNAME[c.slug]=c.name;});
+  CHNAME.bookmarks='Bookmarked questions';
+  route();
+}).catch(function(){app.innerHTML='<div class="loading">Could not load the question data. Reload the page to try again.</div>';});
+})();
+</script>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics Year Papers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f1ea;--panel:#fffdf8;--fg:#1d2230;--mut:#6a6f7c;--line:#ded8c9;--acc:#1f4fd8;--acc-fg:#fff;--good:#14804a;--bad:#c23a2b;--soft:#ece7da;--goodbg:#dff3e7;--badbg:#f8e0dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--panel:#1a1e28;--fg:#e8e9ee;--mut:#98a0b3;--line:#2c3242;--acc:#6f95ff;--acc-fg:#0b1020;--good:#4fd08c;--bad:#ff7a69;--soft:#222736;--goodbg:#173626;--badbg:#3d1f1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151c;--panel:#1a1e28;--fg:#e8e9ee;--mut:#98a0b3;--line:#2c3242;--acc:#6f95ff;--acc-fg:#0b1020;--good:#4fd08c;--bad:#ff7a69;--soft:#222736;--goodbg:#173626;--badbg:#3d1f1b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.shell{max-width:1100px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
+.mut{color:var(--mut)}.mono{font-family:'IBM Plex Mono',monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel);padding:9px 16px;border-radius:8px;font-weight:500}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ycard{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ycard:hover{border-color:var(--acc)}
+.ycard .yr{font:600 28px 'IBM Plex Mono',monospace;letter-spacing:-.02em}
+.ycard .yr.t{font-size:19px;line-height:34px}
+.bar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex}.bar i{display:block;height:100%}.bar .g{background:var(--good)}.bar .r{background:var(--bad)}
+.small{font-size:13px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pal{position:sticky;top:12px}
+@media(max-width:860px){.pal{position:static}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;max-height:52vh;overflow:auto;margin-top:10px;padding:2px}
+.pb{font:500 12.5px 'IBM Plex Mono',monospace;height:34px;border:1px solid var(--line);background:var(--soft);border-radius:6px}
+.pb.c{background:var(--goodbg);border-color:var(--good);color:var(--good)}.pb.w{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.pb.cur{outline:2px solid var(--acc);outline-offset:1px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.fl{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 11px;font-size:13px}.fl.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+.stats b{display:block;font:600 18px 'IBM Plex Mono',monospace}.stats span{font-size:11.5px;color:var(--mut)}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qn{font:600 20px 'IBM Plex Mono',monospace;margin-right:4px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mut)}
+.qimg{background:#fff;border-radius:8px;padding:6px;border:1px solid var(--line);text-align:center}
+.qimg img{max-width:100%;height:auto;display:block;margin:0 auto}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+@media(max-width:420px){.opts{grid-template-columns:repeat(2,1fr)}}
+.op{padding:12px 0;border:1.5px solid var(--line);background:var(--panel);border-radius:8px;font:600 17px 'IBM Plex Mono',monospace}
+.op.sel{border-color:var(--acc);background:var(--soft)}.op.ok{border-color:var(--good);background:var(--goodbg);color:var(--good)}.op.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+input.num{width:100%;max-width:260px;margin:14px 0;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:500 17px 'IBM Plex Mono',monospace}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:8px;font-weight:600}
+.verdict.ok{background:var(--goodbg);color:var(--good)}.verdict.no{background:var(--badbg);color:var(--bad)}.verdict.ans{background:var(--soft)}
+.solution{margin-top:12px;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:14px 16px;line-height:1.75;font-size:15px}
+.solution .tag{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.hint{font-size:13.5px;color:var(--mut)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25;font-size:.95em}.fr>i{font-style:normal;padding:0 3px}.fr>i:first-child{border-bottom:1px solid currentColor}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.loading{padding:60px 0;text-align:center;color:var(--mut)}
+.pop{position:fixed;left:50%;top:38%;transform:translateX(-50%);font:600 44px 'IBM Plex Mono',monospace;pointer-events:none;animation:pop 1s ease-out forwards;z-index:9}
+.pop.p{color:var(--good)}.pop.m{color:var(--bad)}
+@keyframes pop{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-70px)}}
+</style>
+</head><body><div class="shell" id="app"><div class="loading">Loading…</div></div>
+<script>
+var SOLD={},D=null,BY={},IMGS={},SHARD={},SOL={},ST={},app=document.getElementById('app'),PP=null,RS=false;
+try{ST=JSON.parse(localStorage.getItem('jeeyr:p')||'{}')}catch(e){ST={}}
+function save(){try{localStorage.setItem('jeeyr:p',JSON.stringify(ST))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var FUNIT=/^(k?m|cm|J|N|W|C|V|kg|g|rad|mol|K|and|or|Hz|s|A|T|H)\/(s|s²|kg|m|m²|m³|C|A|K|mol|or|s³|T|J)$/;
+function fracs(t){
+  var G='\\([^()]*\\)|\\[[^\\[\\]]*\\]',A='[A-Za-zͰ-Ͽ_·×.0-9²³¹⁰-₟′]+',P='(?:'+G+'|'+A+')',re=new RegExp('('+P+')\\/('+P+')','g');
+  function st(x){return /^(\(.*\)|\[.*\])$/.test(x)?x.slice(1,-1):x}
+  for(var i=0;i<6;i++){var u=t.replace(re,function(m,n,d){return FUNIT.test(m)?m:'<span class="fr"><i>'+st(n)+'</i><i>'+st(d)+'</i></span>'});if(u===t)break;t=u}
+  return t;
+}
+function yname(y){return y===1?'Theoretical':String(y)}
+function ylabel(y){return y===1?'Theoretical Questions':y+' Paper'}
+function isCorrect(q,v){if(v===''||v==null)return false;if(q.t==='mcq')return String(v)===q.a;var x=parseFloat(String(v).replace(/,/g,'').trim());return !isNaN(x)&&Math.abs(x-parseFloat(q.a))<0.005}
+function mk(q,r){return r==='c'?4:(r==='w'&&q.t==='mcq'?-1:0)}
+function yearQs(y){return D.questions.filter(function(q){return !q.ex&&q.y===y}).sort(function(a,b){return a.n-b.n})}
+function yStats(y){var qs=yearQs(y),c=0,w=0,sc=0;qs.forEach(function(q){var r=ST[q.id]&&ST[q.id].r;if(r==='c')c++;else if(r==='w')w++;sc+=mk(q,r)});return{t:qs.length,c:c,w:w,sc:sc}}
+function jget(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function shard(k){return SHARD[k]||(SHARD[k]=jget('data/'+k+'.json').then(function(o){for(var i in o)IMGS[i]=o[i]}).catch(function(e){delete SHARD[k];throw e}))}
+function sol(ch){return SOL[ch]||(SOL[ch]=jget('sol/'+ch+'.json').catch(function(){return {}}).then(function(o){SOLD[ch]=o}))}
+function pop(t,cls){var e=document.createElement('div');e.className='pop '+cls;e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},1000)}
+
+/* ---------- home ---------- */
+function home(){
+  PP=null;var ys=[],seen={};D.questions.forEach(function(q){if(!q.ex&&!seen[q.y]){seen[q.y]=1;ys.push(q.y)}});
+  ys.sort(function(a,b){return a===1?1:b===1?-1:b-a});
+  var h='<div class="top"><div><h1>Physics Year Papers</h1><div class="mut">Solve a whole year’s paper in order, question 1 onwards. Separate from the chapterwise practice.</div></div></div><div class="years">';
+  ys.forEach(function(y){var s=yStats(y),att=s.c+s.w;
+    h+='<button class="ycard" data-act="open" data-y="'+y+'"><span class="yr'+(y===1?' t':'')+'">'+(y===1?'Theoretical':y)+'</span><span class="mut small">'+s.t+' questions</span><span class="bar"><i class="g" style="width:'+s.c/s.t*100+'%"></i><i class="r" style="width:'+s.w/s.t*100+'%"></i></span><span class="small">'+att+' attempted · '+(s.t-att)+' left</span><span class="small mono">Score '+s.sc+'</span></button>'});
+  app.innerHTML=h+'</div>';
+}
+
+/* ---------- paper ---------- */
+function openPaper(y){
+  var qs=yearQs(y);if(!qs.length){location.hash='';return}
+  app.innerHTML='<div class="loading">Loading '+esc(ylabel(y))+'…</div>';
+  var ks={},cs={};qs.forEach(function(q){ks[q.ch+'-'+q.y]=1;cs[q.ch]=1});
+  Promise.all(Object.keys(ks).map(shard).concat(Object.keys(cs).map(sol))).then(function(){
+    var st=ST['_pos'+y]||0;PP={y:y,qs:qs,f:'all',i:Math.min(st,qs.length-1),S:{val:'',checked:false,shown:false},confirm:false};paper();
+  }).catch(function(){app.innerHTML='<div class="loading">Could not load this paper. Check your connection and <a href="#" onclick="location.reload();return false">retry</a>.</div>'});
+}
+function list(){var P=PP;return P.qs.filter(function(q){var r=ST[q.id]&&ST[q.id].r;return P.f==='all'||(P.f==='un'&&!r)||(P.f==='w'&&r==='w')||(P.f==='c'&&r==='c')})}
+function paper(){
+  var P=PP,L=list(),s=yStats(P.y),att=s.c+s.w;
+  var cur=L[P.i];
+  var fl=[['all','All'],['un','Unattempted'],['w','Wrong'],['c','Correct']].map(function(f){return '<button class="fl'+(P.f===f[0]?' on':'')+'" data-act="filter" data-f="'+f[0]+'">'+f[1]+'</button>'}).join('');
+  var pal=L.map(function(q,i){var r=ST[q.id]&&ST[q.id].r;return '<button class="pb'+(r?' '+r:'')+(i===P.i?' cur':'')+'" data-act="goto" data-i="'+i+'">'+q.n+'</button>'}).join('');
+  var h='<div class="top"><div><button class="btn" data-act="home">← All papers</button></div><div style="text-align:right"><h1>'+esc(ylabel(P.y))+'</h1><div class="mut small">'+s.t+' questions · '+att+' attempted · '+(s.t-att)+' left</div></div></div>';
+  h+='<div class="layout"><aside class="card pal"><div class="mono small" style="font-weight:600">QUESTION PALETTE</div><div class="filters">'+fl+'</div><div class="grid">'+(pal||'<span class="mut small">Nothing here.</span>')+'</div>'+
+   '<div class="stats"><div><b style="color:var(--good)">'+s.c+'</b><span>correct</span></div><div><b style="color:var(--bad)">'+s.w+'</b><span>incorrect</span></div><div><b>'+(s.t-att)+'</b><span>left</span></div><div><b>'+s.sc+'</b><span>score</span></div></div>'+
+   '<div style="margin-top:12px"><button class="btn small" data-act="reset">'+(P.confirm?'Tap again to erase this paper’s progress':'Reset this paper')+'</button></div></aside>';
+  h+='<main class="card" id="qpane">'+(cur?qview(cur,L):'<div class="loading">No questions in this filter.</div>')+'</main></div>';
+  app.innerHTML=h;
+}
+function qview(q,L){
+  var P=PP,S=P.S,ch=D.chapters.filter(function(c){return c.slug===q.ch})[0],i=P.i;
+  var typ=q.t==='mcq'?'MCQ · +4 / −1':'Numerical · +4 / 0';
+  var h='<div class="qhead"><span class="qn">Q'+q.n+'</span><span class="chip">'+esc(ch?ch.name:q.ch)+'</span><span class="chip">'+typ+'</span></div>';
+  h+='<div class="qimg">'+(IMGS[q.id]?'<img alt="Question '+q.n+'" src="'+IMGS[q.id]+'">':'<div class="mut">Loading…</div>')+'</div>';
+  var ok=S.checked&&isCorrect(q,S.val),lock=S.checked||S.shown;
+  if(q.t==='mcq'){
+    h+='<div class="opts">'+['1','2','3','4'].map(function(k){var c='op';
+      if(S.shown||(S.checked&&ok)){if(k===q.a)c+=' ok';else if(S.val===k)c+=' no'}
+      else if(S.checked&&S.val===k)c+=' no';else if(S.val===k)c+=' sel';
+      return '<button class="'+c+'" data-act="opt" data-v="'+k+'"'+(lock?' disabled':'')+'>'+k+'</button>'}).join('')+'</div>';
+  }else if(q.t==='num'){
+    h+='<input class="num" id="num" inputmode="decimal" placeholder="Your answer" value="'+esc(S.val)+'"'+(lock?' disabled':'')+' autocomplete="off">';
+  }
+  var hasAns=S.val!==''&&q.t!=='x';
+  var b='';
+  if(S.shown)b='<button class="btn pri" data-act="next">Next question →</button><button class="btn" data-act="retry">Try again</button>';
+  else if(S.checked&&ok)b='<button class="btn pri" data-act="next">Next question →</button><button class="btn" data-act="show">Show solution</button>';
+  else if(S.checked)b='<button class="btn pri" data-act="retry">Try again</button><button class="btn" data-act="show">Show answer &amp; solution</button>';
+  else b=(q.t==='x'?'':'<button class="btn pri" data-act="check" id="chk"'+(hasAns?'':' disabled')+'>Check answer</button>')+'<button class="btn" data-act="show">Show answer &amp; solution</button>';
+  h+='<div class="actions">'+b+'</div>';
+  if(S.shown){
+    h+='<div class="verdict ans">Correct answer: '+(q.t==='mcq'?'Option ':'')+esc(q.a||'see note')+'</div>';
+    if(q.note)h+='<div class="hint" style="margin-top:8px">Note: '+esc(q.note)+'</div>';
+    h+=solHtml(q);
+  }else if(S.checked){h+='<div class="verdict '+(ok?'ok':'no')+'">'+(ok?'Correct ✓  +4':'Not quite ✗  '+(q.t==='mcq'?'−1':'0'))+'</div>'}
+  h+='<div class="nav"><button class="btn" data-act="prev"'+(i===0?' disabled':'')+'>← Previous</button><span class="mut small" style="align-self:center">'+(i+1)+' / '+L.length+'</span><button class="btn" data-act="next"'+(i>=L.length-1?' disabled':'')+'>Next →</button></div>';
+  return h;
+}
+function solHtml(q){
+  var so=SOLD[q.ch]&&SOLD[q.ch][q.id];
+  if(!so)return '<div class="solution"><div class="tag">Solution</div><div class="hint">A worked solution has not been added for this question yet. The answer above is from the official key.</div></div>';
+  var fl=so.check&&so.check!=='match';
+  return '<div class="solution"><div class="tag">Solution</div><div>'+fracs(esc(so.sol)).replace(/\n/g,'<br>')+'</div>'+((so.note||fl)?'<div class="hint" style="margin-top:8px">'+(fl?'Flagged for review: ':'Note: ')+esc(so.note||'this solution could not be fully verified.')+'</div>':'')+'</div>';
+}
+function cq(){return list()[PP.i]}
+function resetS(){PP.S={val:'',checked:false,shown:false}}
+function go(i){var L=list();if(i<0||i>=L.length)return;PP.i=i;resetS();ST['_pos'+PP.y]=PP.qs.indexOf(L[i]);save();paper();window.scrollTo({top:0})}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,P=PP;
+  if(a==='open'){location.hash='y'+t.dataset.y;return}
+  if(a==='home'){location.hash='';return}
+  if(!P)return;
+  var q=cq();
+  if(a==='filter'){P.f=t.dataset.f;P.i=0;P.confirm=false;resetS();paper()}
+  else if(a==='goto')go(+t.dataset.i);
+  else if(a==='next')go(P.i+1);
+  else if(a==='prev')go(P.i-1);
+  else if(a==='opt'){if(!P.S.checked&&!P.S.shown){P.S.val=t.dataset.v;paper()}}
+  else if(a==='check'){
+    var inp=document.getElementById('num');if(inp)P.S.val=inp.value.trim();
+    if(P.S.val==='')return;P.S.checked=true;var ok=isCorrect(q,P.S.val);
+    ST[q.id]={v:P.S.val,r:ok?'c':'w'};save();pop(ok?'+4':(q.t==='mcq'?'−1':'0'),ok?'p':'m');paper();
+  }
+  else if(a==='show'){P.S.shown=true;paper()}
+  else if(a==='retry'){resetS();paper();var n=document.getElementById('num');if(n)n.focus()}
+  else if(a==='reset'){
+    if(!P.confirm){P.confirm=true;paper();setTimeout(function(){if(PP&&PP.confirm){PP.confirm=false;paper()}},4000)}
+    else{P.qs.forEach(function(q){delete ST[q.id]});delete ST['_pos'+P.y];save();P.confirm=false;P.i=0;resetS();paper()}
+  }
+});
+document.addEventListener('input',function(e){if(e.target.id==='num'&&PP){PP.S.val=e.target.value.trim();var c=document.getElementById('chk');if(c)c.disabled=PP.S.val===''}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='num'){var c=document.getElementById('chk');if(c&&!c.disabled)c.click()}});
+
+/* ---------- routing ---------- */
+function route(){
+  if(!D)return;
+  var m=/^#y(\d+)$/.exec(location.hash);
+  if(m)openPaper(+m[1]);else home();
+}
+window.addEventListener('hashchange',route);
+jget('data/index.json').then(function(d){D=d;route()}).catch(function(){app.innerHTML='<div class="loading">Could not load the question list.</div>'});
+</script>
+</body></html>
